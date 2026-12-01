@@ -57,12 +57,21 @@ Each item can include:
 - `warmth`: 1 to 5
 - `lastWornDaysAgo`: optional freshness signal
 
+## Demo app
+
+Open `examples/demo-app/index.html` through a local static server:
+
+```bash
+npx serve .
+```
+
+Then open the demo app page from the served folder.
+
 ## Roadmap
 
 - richer colour harmony rules
 - weather adapters
 - import helpers for photos and tags
-- demo app
 
 ## License
 

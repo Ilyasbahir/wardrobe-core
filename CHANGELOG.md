@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Added a browser demo app under `examples/demo-app`.
+
 ## 0.2.0
 
 - Added `weatherWarmth` helper.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wardrobe-core demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">wardrobe-core demo</p>
+      <h1>Your clothes, organised by style.</h1>
+      <p>Add what you own, choose where you are going, and get outfit ideas from your real wardrobe.</p>
+    </section>
+
+    <section class="panel">
+      <label>Style
+        <select id="style">
+          <option value="minimal">Minimal</option>
+          <option value="elegant">Elegant</option>
+          <option value="casual">Casual</option>
+        </select>
+      </label>
+      <label>Occasion
+        <select id="occasion">
+          <option value="cafe">Cafe</option>
+          <option value="work">Work</option>
+          <option value="dinner">Dinner</option>
+          <option value="daily">Daily</option>
+        </select>
+      </label>
+      <label>Temperature
+        <input id="temperature" type="range" min="0" max="35" value="24">
+        <span id="temperatureValue">24°C</span>
+      </label>
+      <label>Formality
+        <input id="formality" type="range" min="1" max="5" value="2">
+        <span id="formalityValue">2</span>
+      </label>
+      <button id="suggest">Suggest outfit</button>
+    </section>
+
+    <section>
+      <h2>Suggested outfits</h2>
+      <div id="results" class="results"></div>
+    </section>
+
+    <section>
+      <h2>Wardrobe</h2>
+      <div id="wardrobe" class="wardrobe"></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

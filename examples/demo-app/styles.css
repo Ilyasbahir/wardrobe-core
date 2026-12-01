@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, sans-serif;
+  background: #f6f1ea;
+  color: #1f2933;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.hero {
+  padding: 36px 0 20px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  color: #9a5b13;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(36px, 7vw, 72px);
+  line-height: 0.95;
+  margin: 0 0 16px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  background: white;
+  border: 1px solid #e5d8c8;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 16px 40px rgba(31, 41, 51, 0.08);
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 650;
+}
+
+select, input, button {
+  font: inherit;
+}
+
+select, input {
+  border: 1px solid #d8c7b4;
+  border-radius: 12px;
+  padding: 10px;
+  background: #fffaf4;
+}
+
+button {
+  align-self: end;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: #1f2933;
+  color: white;
+  cursor: pointer;
+}
+
+.results, .wardrobe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e5d8c8;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.card strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.meta {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.reasons {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: #52606d;
+}
