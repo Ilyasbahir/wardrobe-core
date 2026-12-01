@@ -61,7 +61,6 @@ Each item can include:
 
 - richer colour harmony rules
 - weather adapters
-- outfit history and repeat avoidance
 - import helpers for photos and tags
 - demo app
 

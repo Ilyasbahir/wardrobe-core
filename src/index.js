@@ -50,6 +50,14 @@ function seasonForTemperature(temperatureC) {
   return "summer";
 }
 
+export function weatherWarmth(temperatureC) {
+  if (temperatureC == null) return null;
+  if (temperatureC <= 8) return 5;
+  if (temperatureC <= 16) return 4;
+  if (temperatureC <= 24) return 3;
+  return 1;
+}
+
 function itemScore(item, context) {
   let score = 0;
   const reasons = [];
@@ -67,8 +75,7 @@ function itemScore(item, context) {
     reasons.push(`good for ${season}`);
   }
   if (context.temperatureC != null) {
-    const targetWarmth = context.temperatureC <= 8 ? 5 : context.temperatureC <= 16 ? 4 : context.temperatureC <= 24 ? 3 : 1;
-    score += Math.max(0, 12 - Math.abs(item.warmth - targetWarmth) * 4);
+    score += Math.max(0, 12 - Math.abs(item.warmth - weatherWarmth(context.temperatureC)) * 4);
   }
   if (context.formality != null) {
     score += Math.max(0, 10 - Math.abs(item.formality - context.formality) * 3);
@@ -89,6 +96,10 @@ function colorHarmony(items) {
   return -8;
 }
 
+function outfitKey(items) {
+  return items.map((item) => item.id).sort().join("|");
+}
+
 export function scoreOutfit(items, context = {}) {
   const normalized = items.map(normalizeItem);
   let score = colorHarmony(normalized);
@@ -97,6 +108,11 @@ export function scoreOutfit(items, context = {}) {
     const result = itemScore(item, context);
     score += result.score;
     reasons.push(...result.reasons);
+  }
+  const recent = new Set((context.recentOutfits ?? []).map((outfit) => outfitKey(outfit.map(normalizeItem))));
+  if (recent.has(outfitKey(normalized))) {
+    score -= 120;
+    reasons.push("worn recently");
   }
   return { score, reasons: [...new Set(reasons)], items: normalized };
 }
